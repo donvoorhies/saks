@@ -81,3 +81,26 @@ button {
   width: 100%;
   height: 100%;
 }
+
+
+
+/**
+Update saks_v1_2.css
+I've cleaned up saks_v1_1.css and kept the class names, so your HTML shouldn't need changes; this version is now: "saks_v1_2.css".
+
+Sticky footer: I removed height: 100% from html and body, which could stop the body growing with long pages. min-height now does the job, with 100dvh to behave better on mobile.
+Dead code: ::-moz-focusinner was misspelled in saks_v1_1.css (it should be focus-inner), so it never worked - DOH! 
+
+Current Firefox doesn't need it, so it's now gone, along with some old IE rules.
+
+Resets: the scattered margin and padding rules are grouped, and a, a:active, a:visited is now just a. Your own link colours will now also override visited links more easily.
+
+Modern replacements: the clearfix is now display: flow-root, and the responsive iframe uses aspect-ratio.
+Accessibility: font-size: 100% respects the reader's browser setting instead of forcing 16px.
+
+The trade-off is that very old browsers lose out. Internet Explorer won't work properly, and aspect-ratio needs Safari 15 or newer.
+
+Two things I left alone (and carried over to v1.2) - this is because changing them would alter how pages look. line-height: 1 is tight for body text, so consider 1.5. li { display: block } removes list bullets and can stop some screen readers announcing lists.
+
+I haven't tested it against your pages, so compare them before and after you replace the file - T.I.A.!
+*/
